@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="t d">
+  <title id="t">Arsitektur implementasi Sarang Vapers</title>
+  <desc id="d">Aplikasi Nuxt dan Vue terhubung ke Supabase Auth, endpoint admin Nuxt, PostgreSQL, dan fungsi RPC.</desc>
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#46617e"/></marker>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#172b44}.title{font-size:27px;font-weight:bold}.sub{font-size:15px;fill:#536a84}
+      .box{fill:#f4f8fc;stroke:#56718f;stroke-width:2}.blue{fill:#eaf3ff}.green{fill:#ecf8f2}.gold{fill:#fff6e6}
+      .h{font-size:18px;font-weight:bold;text-anchor:middle}.p{font-size:14px;text-anchor:middle;fill:#3e5874}
+      .arrow{stroke:#46617e;stroke-width:2.4;fill:none;marker-end:url(#a)}.dash{stroke-dasharray:8 7}
+      .cap{font-size:13px;font-weight:bold;fill:#536a84;text-anchor:middle}
+      .noteText{font-size:13px;fill:#3e5874;text-anchor:start}
+    </style>
+  </defs>
+  <rect width="1200" height="680" fill="#fff"/>
+  <text x="54" y="58" class="title">Arsitektur Implementasi Sistem Inventory Sarang Vapers</text>
+  <text x="54" y="86" class="sub">Alur aktual: autentikasi Supabase, antarmuka Nuxt/Vue, endpoint server untuk administrasi role, dan data PostgreSQL.</text>
+
+  <rect x="55" y="205" width="235" height="240" rx="18" class="box blue"/>
+  <text x="172" y="245" class="h">Pengguna</text>
+  <text x="172" y="278" class="p">Browser desktop / ponsel</text>
+  <text x="172" y="306" class="p">Login, dashboard, katalog</text>
+  <text x="172" y="334" class="p">Transaksi, invoice, QR</text>
+  <text x="172" y="395" class="p">Kamera untuk scan QR</text>
+
+  <rect x="365" y="165" width="315" height="320" rx="18" class="box green"/>
+  <text x="522" y="207" class="h">Aplikasi Nuxt 3 / Vue 3</text>
+  <text x="522" y="245" class="p">Halaman dan komponen UI</text>
+  <text x="522" y="275" class="p">Middleware pemeriksaan sesi</text>
+  <text x="522" y="305" class="p">usePermissionSystem(): role / UI</text>
+  <text x="522" y="335" class="p">useInventory(): query dan CRUD</text>
+  <text x="522" y="365" class="p">QR: qrcode + html5-qrcode</text>
+  <rect x="398" y="404" width="249" height="52" rx="10" fill="#fff" stroke="#88a995"/>
+  <text x="522" y="426" class="cap">API server Nuxt: admin users /</text>
+  <text x="522" y="445" class="cap">setup Super Admin awal</text>
+
+  <rect x="760" y="115" width="370" height="170" rx="18" class="box gold"/>
+  <text x="945" y="157" class="h">Supabase Auth</text>
+  <text x="945" y="190" class="p">Email/password dan sesi</text>
+  <text x="945" y="218" class="p">JWT berisi app_metadata.role</text>
+  <text x="945" y="253" class="p">Admin Auth memakai service key di server</text>
+
+  <rect x="760" y="360" width="370" height="220" rx="18" class="box blue"/>
+  <text x="945" y="402" class="h">Supabase PostgreSQL</text>
+  <text x="945" y="437" class="p">categories, products, brands</text>
+  <text x="945" y="465" class="p">transactions, transaction_logs</text>
+  <text x="945" y="493" class="p">suppliers, invoices, invoice_items</text>
+  <text x="945" y="521" class="p">bundles, bundle_items</text>
+  <text x="945" y="553" class="cap">RLS dan RPC ditetapkan per objek</text>
+
+  <path d="M290 270H365" class="arrow"/>
+  <text x="327" y="252" class="cap">HTTPS</text>
+  <path d="M680 238H760" class="arrow"/>
+  <text x="720" y="220" class="cap">Auth API</text>
+  <path d="M680 430H760" class="arrow"/>
+  <text x="720" y="412" class="cap">Supabase client</text>
+
+  <rect x="55" y="535" width="625" height="82" rx="14" fill="#fff8ed" stroke="#d8ae68" stroke-width="1.5"/>
+  <text x="75" y="560" class="noteText" style="font-weight:bold">Catatan implementasi</text>
+  <text x="75" y="582" class="noteText">Tidak ditemukan subscription Supabase Realtime.</text>
+  <text x="75" y="601" class="noteText">Policy RLS perlu diverifikasi per tabel/RPC; beberapa operasi masih luas.</text>
+</svg>

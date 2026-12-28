@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="t d">
+  <title id="t">Alur QR warehouse aktual</title>
+  <desc id="d">Produk diambil dari database, QR dibuat dan dicetak, kamera membaca payload lalu aplikasi menampilkan data hasil decode, tanpa membuat transaksi stok.</desc>
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#47627f"/></marker>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#18304c}.title{font-size:25px;font-weight:bold}.box{fill:#eff6ff;stroke:#56718f;stroke-width:2}
+      .warn{fill:#fff4e8;stroke:#d69b50;stroke-width:2}.h{font-size:17px;font-weight:bold;text-anchor:middle}
+      .p{font-size:14px;text-anchor:middle;fill:#425d7a}.arrow{stroke:#47627f;stroke-width:2.5;fill:none;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect width="1200" height="420" fill="#fff"/>
+  <text x="50" y="52" class="title">Alur QR Warehouse yang Diimplementasikan</text>
+  <rect x="50" y="130" width="210" height="150" rx="16" class="box"/>
+  <text x="155" y="170" class="h">Pilih produk aktif</text><text x="155" y="205" class="p">Data dibaca dari</text><text x="155" y="228" class="p">tabel products</text>
+  <rect x="330" y="130" width="210" height="150" rx="16" class="box"/>
+  <text x="435" y="170" class="h">Buat QR label</text><text x="435" y="205" class="p">Paket qrcode</text><text x="435" y="228" class="p">payload JSON produk</text>
+  <rect x="610" y="130" width="210" height="150" rx="16" class="box"/>
+  <text x="715" y="170" class="h">Cetak / buka kamera</text><text x="715" y="205" class="p">Label satuan atau</text><text x="715" y="228" class="p">maksimal 6 QR massal</text>
+  <rect x="890" y="130" width="260" height="150" rx="16" class="box"/>
+  <text x="1020" y="170" class="h">Decode dan tampilkan</text><text x="1020" y="205" class="p">html5-qrcode membaca</text><text x="1020" y="228" class="p">isi QR di halaman</text>
+  <path d="M260 205H330" class="arrow"/><path d="M540 205H610" class="arrow"/><path d="M820 205H890" class="arrow"/>
+  <rect x="260" y="325" width="680" height="62" rx="14" class="warn"/>
+  <text x="600" y="351" class="h">Batas yang harus dijelaskan</text>
+  <text x="600" y="374" class="p">Hasil scan belum lookup data terkini dan belum memanggil transaksi stok; duplikasi scan tidak dicegah.</text>
+  <path d="M1020 280V305H940" class="arrow"/>
+</svg>

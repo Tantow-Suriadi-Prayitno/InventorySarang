@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="850" viewBox="0 0 1320 850" role="img" aria-labelledby="t d">
+  <title id="t">ERD aktual aplikasi Sarang Vapers</title>
+  <desc id="d">ERD tabel produk, kategori, merek, transaksi, log, supplier, invoice, bundling dan relasi dengan Supabase Auth.</desc>
+  <defs>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#627995"/></marker>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#18304c}.title{font-size:26px;font-weight:bold}
+      .entity{fill:#f3f8fd;stroke:#587390;stroke-width:2}.auth{fill:#fff5e7;stroke:#cf9a50;stroke-width:2}
+      .head{font-size:16px;font-weight:bold;text-anchor:middle}.field{font-size:12px;fill:#3e5874}
+      .rel{stroke:#7187a0;stroke-width:1.8;fill:none;marker-end:url(#a)}.note{font-size:13px;fill:#526982}
+    </style>
+  </defs>
+  <rect width="1320" height="850" fill="#fff"/>
+  <text x="45" y="52" class="title">ERD Berdasarkan Migrasi Database Proyek</text>
+
+  <g transform="translate(40 105)">
+    <rect width="205" height="145" rx="12" class="entity"/><text x="102" y="28" class="head">categories</text>
+    <text x="14" y="58" class="field">PK id</text><text x="14" y="80" class="field">name (unik)</text><text x="14" y="102" class="field">color</text><text x="14" y="124" class="field">created_at</text>
+  </g>
+  <g transform="translate(350 95)">
+    <rect width="240" height="215" rx="12" class="entity"/><text x="120" y="28" class="head">products</text>
+    <text x="14" y="58" class="field">PK id; SKU (unik)</text><text x="14" y="80" class="field">FK category_id, brand_id</text><text x="14" y="102" class="field">name, variant_name</text><text x="14" y="124" class="field">price, cost_price</text><text x="14" y="146" class="field">stock, min_stock, unit</text><text x="14" y="168" class="field">is_active, store_visible</text><text x="14" y="190" class="field">created_at, updated_at</text>
+  </g>
+  <g transform="translate(695 105)">
+    <rect width="205" height="145" rx="12" class="entity"/><text x="102" y="28" class="head">brands</text>
+    <text x="14" y="58" class="field">PK id</text><text x="14" y="80" class="field">name</text><text x="14" y="102" class="field">created_at</text>
+  </g>
+  <g transform="translate(1035 95)">
+    <rect width="235" height="180" rx="12" class="entity"/><text x="117" y="28" class="head">transactions</text>
+    <text x="14" y="58" class="field">PK id; FK product_id</text><text x="14" y="80" class="field">type (in / out), quantity</text><text x="14" y="102" class="field">price_per_unit, total_price</text><text x="14" y="124" class="field">reference, note</text><text x="14" y="146" class="field">purchase_invoice_item_id*</text><text x="14" y="168" class="field">created_at, updated_at</text>
+  </g>
+
+  <g transform="translate(40 365)">
+    <rect width="205" height="145" rx="12" class="entity"/><text x="102" y="28" class="head">suppliers</text>
+    <text x="14" y="58" class="field">PK id</text><text x="14" y="80" class="field">name (unik)</text><text x="14" y="102" class="field">phone, address</text><text x="14" y="124" class="field">created_at</text>
+  </g>
+  <g transform="translate(350 350)">
+    <rect width="240" height="190" rx="12" class="entity"/><text x="120" y="28" class="head">purchase_invoices</text>
+    <text x="14" y="58" class="field">PK id; FK supplier_id</text><text x="14" y="80" class="field">reference, status</text><text x="14" y="102" class="field">report_status, payment_status</text><text x="14" y="124" class="field">tax_type, tax_value</text><text x="14" y="146" class="field">subtotal, tax_amount, total</text><text x="14" y="168" class="field">due_date, stock_applied</text>
+  </g>
+  <g transform="translate(695 365)">
+    <rect width="220" height="155" rx="12" class="entity"/><text x="110" y="28" class="head">purchase_invoice_items</text>
+    <text x="14" y="58" class="field">PK id; FK invoice_id</text><text x="14" y="80" class="field">FK product_id</text><text x="14" y="102" class="field">quantity, price_per_unit</text><text x="14" y="124" class="field">line_total (generated)</text>
+  </g>
+  <g transform="translate(1035 350)">
+    <rect width="235" height="190" rx="12" class="entity"/><text x="117" y="28" class="head">transaction_logs</text>
+    <text x="14" y="58" class="field">PK id; FK transaction_id</text><text x="14" y="80" class="field">FK changed_by → auth.users</text><text x="14" y="102" class="field">action (created / updated)</text><text x="14" y="124" class="field">old_data, new_data</text><text x="14" y="146" class="field">changed_by_email*</text><text x="14" y="168" class="field">created_at</text>
+  </g>
+
+  <g transform="translate(350 625)">
+    <rect width="240" height="145" rx="12" class="entity"/><text x="120" y="28" class="head">bundles</text>
+    <text x="14" y="58" class="field">PK id; SKU (unik)</text><text x="14" y="80" class="field">name, margin_type/value</text><text x="14" y="102" class="field">cost_total, sale_price</text><text x="14" y="124" class="field">is_active, store_visible</text>
+  </g>
+  <g transform="translate(695 625)">
+    <rect width="220" height="145" rx="12" class="entity"/><text x="110" y="28" class="head">bundle_items</text>
+    <text x="14" y="58" class="field">PK id</text><text x="14" y="80" class="field">FK bundle_id</text><text x="14" y="102" class="field">FK product_id</text><text x="14" y="124" class="field">quantity; unik pasangan</text>
+  </g>
+  <g transform="translate(1035 640)">
+    <rect width="235" height="110" rx="12" class="auth"/><text x="117" y="28" class="head">Supabase Auth</text>
+    <text x="14" y="58" class="field">auth.users: akun</text><text x="14" y="80" class="field">app_metadata.role</text><text x="14" y="100" class="field">tidak ada tabel users lokal</text>
+  </g>
+
+  <path d="M245 175H350" class="rel"/><path d="M695 175H590" class="rel"/>
+  <path d="M590 210H1035" class="rel"/>
+  <path d="M245 430H350" class="rel"/><path d="M590 435H695" class="rel"/>
+  <path d="M695 400H620V280H590" class="rel"/>
+  <path d="M915 425H980V285H1110V275" class="rel"/>
+  <path d="M590 690H695" class="rel"/><path d="M695 730H625V320H470V310" class="rel"/>
+  <path d="M1150 540V640" class="rel"/>
+
+  <text x="45" y="815" class="note">Garis menunjukkan relasi FK yang didefinisikan pada migrasi. *Atribut tambahan tersedia pada migrasi lanjutan.</text>
+</svg>

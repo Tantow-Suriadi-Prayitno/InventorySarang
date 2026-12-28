@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1900" viewBox="0 0 1900 1900" role="img" aria-labelledby="title description">
+  <title id="title">Flow End-to-End Sarang Vapers</title>
+  <desc id="description">Flow aplikasi Sarang Vapers dari membuka aplikasi, login atau registrasi, masuk dashboard, menggunakan modul, hingga logout.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#7992b1"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; fill: #e8f0ff; }
+      .title { font-size: 34px; font-weight: 750; }
+      .subtitle { font-size: 16px; fill: #9db0cc; }
+      .box { fill: #111f37; stroke: #355574; stroke-width: 2; }
+      .auth { fill: #102b3d; stroke: #35bad0; stroke-width: 2; }
+      .action { fill: #102c29; stroke: #20b985; stroke-width: 2; }
+      .admin { fill: #2b2138; stroke: #ad7be3; stroke-width: 2; }
+      .warn { fill: #352728; stroke: #e28d62; stroke-width: 2; }
+      .terminal { fill: #16392f; stroke: #29c88f; stroke-width: 2; }
+      .heading { font-size: 17px; font-weight: 700; text-anchor: middle; }
+      .detail { font-size: 13px; fill: #afc0d8; text-anchor: middle; }
+      .small { font-size: 12px; fill: #afc0d8; text-anchor: middle; }
+      .edge { stroke: #7992b1; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .edge-plain { stroke: #7992b1; stroke-width: 2; fill: none; }
+      .label { font-size: 13px; font-weight: 700; fill: #c8d7eb; }
+      .section { font-size: 15px; font-weight: 700; fill: #45d0df; letter-spacing: 1.2px; }
+      .note { fill: #12243b; stroke: #395776; stroke-width: 1.5; }
+    </style>
+  </defs>
+  <rect width="1900" height="1900" fill="#07101e"/>
+  <circle cx="1660" cy="80" r="250" fill="#00c9df" opacity=".045"/>
+  <circle cx="180" cy="1580" r="270" fill="#00ef91" opacity=".035"/>
+  <text x="70" y="68" class="title">Flow End-to-End · Sarang Vapers</text>
+  <text x="70" y="100" class="subtitle">Alur pengguna dari autentikasi sampai selesai menggunakan sistem inventaris</text>
+
+  <!-- Entry and authentication -->
+  <rect x="800" y="135" width="300" height="62" rx="31" class="terminal"/>
+  <text x="950" y="173" class="heading">Mulai · Buka aplikasi</text>
+  <path d="M950 197V230" class="edge"/>
+
+  <polygon points="950,230 1095,290 950,350 805,290" class="box"/>
+  <text x="950" y="286" class="heading">Sesi login aktif?</text>
+  <text x="950" y="308" class="small">middleware auth</text>
+  <path d="M805 290H645V365" class="edge"/>
+  <text x="690" y="278" class="label">Tidak</text>
+  <path d="M1095 290H1255V365" class="edge"/>
+  <text x="1160" y="278" class="label">Ya</text>
+
+  <rect x="490" y="365" width="310" height="96" rx="16" class="auth"/>
+  <text x="645" y="399" class="heading">Halaman Login</text>
+  <text x="645" y="424" class="detail">Masukkan email dan password</text>
+  <text x="645" y="444" class="detail">atau pilih “Buat akun”</text>
+  <rect x="1100" y="365" width="310" height="96" rx="16" class="action"/>
+  <text x="1255" y="399" class="heading">Muat profil &amp; role</text>
+  <text x="1255" y="424" class="detail">role diambil dari app_metadata</text>
+  <text x="1255" y="444" class="detail">tanpa role → Staff (akses minimum)</text>
+  <path d="M1255 461V510H950V550" class="edge"/>
+  <path d="M645 461V490H650V510" class="edge"/>
+
+  <polygon points="650,510 790,570 650,630 510,570" class="auth"/>
+  <text x="650" y="566" class="heading">Daftar akun?</text>
+  <text x="650" y="588" class="small">pilihan di halaman login</text>
+  <path d="M790 570H950V660" class="edge"/>
+  <text x="827" y="555" class="label">Tidak · Login</text>
+  <path d="M650 630V660" class="edge"/>
+  <text x="666" y="650" class="label">Ya</text>
+
+  <rect x="480" y="660" width="340" height="122" rx="16" class="auth"/>
+  <text x="650" y="694" class="heading">Registrasi</text>
+  <text x="650" y="719" class="detail">Nama, email, password ≥ 6 karakter</text>
+  <text x="650" y="740" class="detail">konfirmasi password cocok</text>
+  <text x="650" y="761" class="detail">Supabase signUp</text>
+  <polygon points="650,812 790,870 650,928 510,870" class="box"/>
+  <text x="650" y="866" class="heading">Sesi langsung tersedia?</text>
+  <text x="650" y="888" class="small">tergantung konfirmasi email</text>
+  <path d="M650 782V812" class="edge"/>
+  <path d="M790 870H950V936" class="edge"/>
+  <text x="825" y="855" class="label">Ya</text>
+  <path d="M510 870H360V936" class="edge"/>
+  <text x="423" y="855" class="label">Tidak</text>
+  <rect x="220" y="936" width="280" height="80" rx="16" class="warn"/>
+  <text x="360" y="970" class="heading">Konfirmasi email</text>
+  <text x="360" y="994" class="detail">buka tautan, kembali ke /login</text>
+  <path d="M360 936V402H490" class="edge"/>
+
+  <polygon points="950,936 1090,994 950,1052 810,994" class="box"/>
+  <text x="950" y="990" class="heading">Auth / sesi valid?</text>
+  <text x="950" y="1012" class="small">login atau registrasi Supabase</text>
+  <path d="M950 660V936" class="edge"/>
+  <path d="M810 994H670V1038" class="edge"/>
+  <text x="718" y="979" class="label">Tidak</text>
+  <rect x="505" y="1038" width="330" height="76" rx="16" class="warn"/>
+  <text x="670" y="1070" class="heading">Tampilkan pesan error</text>
+  <text x="670" y="1093" class="detail">email/password, belum konfirmasi, atau koneksi</text>
+  <path d="M670 1038V402H490" class="edge"/>
+  <path d="M1090 994H1255V1055" class="edge"/>
+  <text x="1140" y="979" class="label">Ya · sesi dibuat</text>
+
+  <rect x="1080" y="1055" width="350" height="104" rx="16" class="admin"/>
+  <text x="1255" y="1089" class="heading">Setup Super Admin awal</text>
+  <text x="1255" y="1114" class="detail">jika fitur bootstrap diaktifkan:</text>
+  <text x="1255" y="1136" class="detail">email diizinkan + terkonfirmasi + belum ada</text>
+  <path d="M1255 1159V1190H950V1220" class="edge"/>
+
+  <rect x="800" y="1220" width="300" height="72" rx="18" class="terminal"/>
+  <text x="950" y="1251" class="heading">Dashboard</text>
+  <text x="950" y="1274" class="detail">refresh role jika dipromosikan</text>
+
+  <!-- Dashboard/menu loop -->
+  <path d="M950 1292V1330H500V1365" class="edge"/>
+  <text x="706" y="1320" class="label">Pilih menu (berulang)</text>
+  <rect x="285" y="1365" width="430" height="128" rx="18" class="box"/>
+  <text x="500" y="1398" class="heading">Dashboard &amp; Produk</text>
+  <text x="500" y="1424" class="detail">Dashboard: statistik, filter, alert stok, grafik</text>
+  <text x="500" y="1446" class="detail">Produk: cari/filter; Admin dapat CRUD &amp; status</text>
+  <text x="500" y="1468" class="detail">Kategori, brand, varian, bundling, SKU/katalog</text>
+
+  <rect x="735" y="1365" width="430" height="128" rx="18" class="action"/>
+  <text x="950" y="1398" class="heading">Stok &amp; Transaksi</text>
+  <text x="950" y="1424" class="detail">Stok keluar: pilih produk → validasi stok → simpan</text>
+  <text x="950" y="1446" class="detail">Pembelian: invoice draft → status success + posted</text>
+  <text x="950" y="1468" class="detail">Stok bertambah; riwayat dan log perubahan tercatat</text>
+
+  <rect x="1185" y="1365" width="430" height="128" rx="18" class="box"/>
+  <text x="1400" y="1398" class="heading">Supplier, Jatuh Tempo &amp; QR</text>
+  <text x="1400" y="1424" class="detail">Supplier (Admin); invoice &amp; pembayaran</text>
+  <text x="1400" y="1446" class="detail">QR produk: buat, scan, pilih banyak, cetak</text>
+  <text x="1400" y="1468" class="detail">Permission &amp; ubah role hanya Super Admin</text>
+
+  <path d="M500 1493V1530H950V1560" class="edge"/>
+  <path d="M950 1493V1560" class="edge"/>
+  <path d="M1400 1493V1530H950" class="edge-plain"/>
+  <polygon points="950,1560 1090,1620 950,1680 810,1620" class="box"/>
+  <text x="950" y="1616" class="heading">Selesai menggunakan aplikasi?</text>
+  <text x="950" y="1638" class="small">navigasi kembali atau logout</text>
+  <path d="M810 1620H650V1530H500V1493" class="edge"/>
+  <text x="672" y="1605" class="label">Belum · pilih menu lagi</text>
+  <path d="M950 1680V1720" class="edge"/>
+  <text x="969" y="1707" class="label">Logout</text>
+  <rect x="800" y="1720" width="300" height="72" rx="18" class="terminal"/>
+  <text x="950" y="1751" class="heading">Keluar</text>
+  <text x="950" y="1774" class="detail">signOut global → bersihkan role → /login</text>
+  <path d="M800 1756H120V402H490" class="edge"/>
+  <text x="140" y="1742" class="label">Sesi berakhir</text>
+
+  <rect x="70" y="1815" width="1760" height="56" rx="14" class="note"/>
+  <text x="95" y="1849" class="detail" text-anchor="start">Cabang fitur kembali ke menu/dashboard. Kelola katalog/supplier: Admin &amp; Super Admin; invoice &amp; stok: semua role; kelola akun/role: Super Admin saja.</text>
+</svg>
